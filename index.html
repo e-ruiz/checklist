@@ -1,0 +1,1604 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#166534" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Mercado Check" />
+  <title>Mercado Check</title>
+  <style>
+    :root {
+      --green-900: #0f4c29;
+      --green-700: #166534;
+      --green-600: #1b7a43;
+      --green-500: #229954;
+      --green-100: #e7f6ed;
+      --green-50: #f3faf6;
+
+      --yellow-500: #eab308;
+      --yellow-400: #facc15;
+      --yellow-100: #fef9c3;
+
+      --white: #ffffff;
+      --bg: #f4f7f5;
+      --border: #d8e5dd;
+      --text: #16241c;
+      --muted: #54695d;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+
+      --radius: 12px;
+      --shadow: 0 2px 8px rgba(15, 76, 41, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.4;
+      padding-bottom: 110px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--green-700);
+      color: var(--white);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.14);
+    }
+
+    .header-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--yellow-400);
+      flex-shrink: 0;
+    }
+
+    nav {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .nav-btn {
+      border: 1.5px solid rgba(255, 255, 255, 0.28);
+      background: transparent;
+      color: var(--white);
+      padding: 7px 11px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+
+    .nav-btn.active {
+      background: var(--yellow-400);
+      color: var(--green-900);
+      border-color: var(--yellow-400);
+    }
+
+    .nav-btn.install-btn {
+      background: var(--white);
+      color: var(--green-900);
+      border-color: var(--white);
+      display: none;
+    }
+
+    .nav-badge {
+      background: rgba(15, 76, 41, 0.25);
+      color: inherit;
+      font-size: 0.74rem;
+      padding: 1px 6px;
+      border-radius: 999px;
+    }
+
+    .nav-btn.active .nav-badge {
+      background: var(--green-900);
+      color: var(--white);
+    }
+
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 16px 14px;
+    }
+
+    .view {
+      display: none;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+
+    h1, h2, h3 {
+      margin: 0 0 10px 0;
+      color: var(--green-900);
+    }
+
+    h2 {
+      font-size: 1.15rem;
+    }
+
+    p.hint {
+      margin: 0 0 12px 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    label.field-label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--green-900);
+      margin-bottom: 6px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font: inherit;
+      font-size: 0.96rem;
+      color: var(--text);
+      background: var(--white);
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: var(--green-600);
+      box-shadow: 0 0 0 3px rgba(27, 122, 67, 0.14);
+    }
+
+    textarea {
+      min-height: 220px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .field-group {
+      margin-bottom: 14px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 12px 16px;
+      font: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.06s;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--green-600);
+      color: var(--white);
+      width: 100%;
+    }
+
+    .btn-yellow {
+      background: var(--yellow-400);
+      color: var(--green-900);
+    }
+
+    .btn-outline {
+      background: var(--white);
+      color: var(--green-700);
+      border: 1.5px solid var(--green-600);
+    }
+
+    .btn-danger-ghost {
+      background: transparent;
+      color: var(--danger);
+      padding: 6px 10px;
+      font-size: 0.84rem;
+    }
+
+    .btn-sm {
+      padding: 7px 11px;
+      font-size: 0.84rem;
+      border-radius: 8px;
+    }
+
+    .resume-banner {
+      background: var(--yellow-100);
+      border: 1.5px solid var(--yellow-500);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .resume-banner strong {
+      color: var(--green-900);
+      display: block;
+      font-size: 0.92rem;
+    }
+
+    .resume-banner span {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .warn-banner {
+      background: var(--danger-bg);
+      border: 1px solid #fca5a5;
+      color: var(--danger);
+      border-radius: var(--radius);
+      padding: 10px 12px;
+      font-size: 0.83rem;
+      margin-bottom: 14px;
+      display: none;
+    }
+
+    .shop-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .badge-open {
+      background: var(--yellow-100);
+      color: #854d0e;
+      border: 1px solid var(--yellow-500);
+    }
+
+    .badge-finished {
+      background: var(--green-100);
+      color: var(--green-900);
+      border: 1px solid var(--green-500);
+    }
+
+    .progress-track {
+      height: 8px;
+      background: var(--green-100);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 8px 0 4px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--green-500);
+      width: 0%;
+      transition: width 0.2s ease;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .quick-add {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .quick-add input {
+      flex: 1;
+      padding: 9px 11px;
+    }
+
+    .item-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .item-card {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      box-shadow: var(--shadow);
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .item-card.checked {
+      background: var(--green-50);
+      border-color: var(--green-500);
+    }
+
+    .item-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .item-check {
+      width: 24px;
+      height: 24px;
+      margin: 1px 0 0 0;
+      accent-color: var(--green-600);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .item-name {
+      flex: 1;
+      font-weight: 700;
+      font-size: 0.98rem;
+      word-break: break-word;
+      cursor: pointer;
+    }
+
+    .item-card.checked .item-name {
+      color: var(--green-900);
+      text-decoration: line-through;
+      text-decoration-color: rgba(22, 101, 52, 0.45);
+    }
+
+    .item-remove {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 1.2rem;
+      line-height: 1;
+      padding: 2px 6px;
+      cursor: pointer;
+      border-radius: 6px;
+    }
+
+    .item-remove:hover {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .item-controls {
+      display: grid;
+      grid-template-columns: 82px 1fr auto;
+      gap: 8px;
+      align-items: end;
+    }
+
+    .mini-label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 3px;
+      text-transform: uppercase;
+    }
+
+    .item-controls input {
+      padding: 8px 9px;
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .item-subtotal-box {
+      text-align: right;
+      min-width: 92px;
+      padding: 6px 8px;
+      background: var(--yellow-100);
+      border-radius: 8px;
+      border: 1px solid rgba(234, 179, 8, 0.45);
+    }
+
+    .item-subtotal-box .mini-label {
+      margin-bottom: 1px;
+      color: #854d0e;
+    }
+
+    .item-subtotal-val {
+      font-weight: 800;
+      font-size: 0.96rem;
+      color: var(--green-900);
+      white-space: nowrap;
+    }
+
+    .sticky-footer {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 25;
+      background: var(--green-900);
+      color: var(--white);
+      border-top: 3px solid var(--yellow-400);
+      box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.18);
+      display: none;
+    }
+
+    .sticky-footer.visible {
+      display: block;
+    }
+
+    .footer-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .totals-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .total-main {
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--yellow-400);
+      line-height: 1.1;
+    }
+
+    .total-sub {
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .filter-pill {
+      border: 1.5px solid var(--border);
+      background: var(--white);
+      color: var(--green-900);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .filter-pill.active {
+      background: var(--green-600);
+      color: var(--white);
+      border-color: var(--green-600);
+    }
+
+    .history-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--green-600);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .history-card.open {
+      border-left-color: var(--yellow-500);
+    }
+
+    .history-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .history-title {
+      font-weight: 800;
+      font-size: 1.02rem;
+      color: var(--green-900);
+    }
+
+    .history-meta {
+      font-size: 0.83rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .history-meta a {
+      color: var(--green-700);
+      font-weight: 700;
+    }
+
+    .history-total {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--green-700);
+    }
+
+    .history-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--muted);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 30, 18, 0.62);
+      z-index: 40;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--white);
+      border-radius: var(--radius);
+      max-width: 440px;
+      width: 100%;
+      padding: 18px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+      border-top: 5px solid var(--yellow-400);
+    }
+
+    .geo-box {
+      background: var(--green-50);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.84rem;
+      margin-bottom: 14px;
+    }
+
+    .geo-status {
+      font-weight: 700;
+      color: var(--green-900);
+      margin-bottom: 4px;
+    }
+
+    .modal-summary {
+      background: var(--yellow-100);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      color: var(--green-900);
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+    }
+
+    .meta-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Mercado Check</span>
+      </div>
+      <nav>
+        <button type="button" class="nav-btn install-btn" id="btn-install-pwa">Instalar</button>
+        <button type="button" class="nav-btn active" id="nav-new">+ Novo</button>
+        <button type="button" class="nav-btn" id="nav-history">
+          Minhas Compras <span class="nav-badge" id="history-count">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="warn-banner" id="insecure-banner">
+      <strong>Atenção (HTTPS necessário):</strong> Você abriu este app fora de um contexto seguro (ex.: <code>file://</code> ou HTTP). No Chrome Android, o GPS e a instalação como PWA só funcionam via <strong>HTTPS</strong> ou <strong>localhost</strong>.
+    </div>
+
+    <!-- VIEW 1: NOVA LISTA -->
+    <section id="view-new" class="view active">
+      <div id="open-resume-slot"></div>
+
+      <div class="card">
+        <h2>Nova Lista de Compras</h2>
+        <p class="hint">
+          Cole ou digite um item por linha. Opcional: informe quantidade no início (ex.: <code>2x Leite</code> ou <code>3 Arroz</code>).
+        </p>
+
+        <div class="field-group">
+          <label class="field-label" for="list-title">Nome da lista (opcional)</label>
+          <input type="text" id="list-title" placeholder="Ex.: Compras da semana" />
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="list-raw">Lista de itens (TXT)</label>
+          <textarea id="list-raw" placeholder="Arroz 5kg&#10;Feijão preto 1kg&#10;2x Leite integral&#10;Café 500g&#10;Detergente"></textarea>
+        </div>
+
+        <button type="button" class="btn btn-primary" id="btn-create-list">
+          Criar Lista e Ir às Compras
+        </button>
+      </div>
+    </section>
+
+    <!-- VIEW 2: COMPRA ATIVA / DETALHE -->
+    <section id="view-shop" class="view">
+      <div class="card">
+        <div class="shop-header">
+          <div>
+            <h2 id="shop-title" style="margin-bottom: 4px;">Compra</h2>
+            <span id="shop-badge" class="badge badge-open">Em andamento</span>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="btn-back-history">Voltar</button>
+        </div>
+
+        <div id="shop-finished-meta" style="display:none; font-size:0.84rem; color:var(--muted); margin-top:8px;"></div>
+
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <div class="progress-meta">
+          <span id="progress-text">0 de 0 itens pegos</span>
+          <span id="progress-pct">0%</span>
+        </div>
+
+        <div class="quick-add" id="quick-add-box">
+          <input type="text" id="quick-add-input" placeholder="Adicionar item extra (ex.: 2x Pão)..." />
+          <button type="button" class="btn btn-yellow btn-sm" id="btn-quick-add">+ Item</button>
+        </div>
+      </div>
+
+      <div id="item-list" class="item-list"></div>
+    </section>
+
+    <!-- VIEW 3: MINHAS COMPRAS -->
+    <section id="view-history" class="view">
+      <div class="filter-row">
+        <button type="button" class="filter-pill active" data-filter="all">Todas</button>
+        <button type="button" class="filter-pill" data-filter="open">Em andamento</button>
+        <button type="button" class="filter-pill" data-filter="finished">Finalizadas</button>
+      </div>
+
+      <div id="history-list"></div>
+
+      <div class="meta-footer">
+        <span>Dados prontos para histórico de preços (MVP 2)</span>
+        <button type="button" class="btn btn-outline btn-sm" id="btn-export-json">Exportar JSON</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- BARRA FIXA DE TOTAIS (CAIXA) -->
+  <div class="sticky-footer" id="sticky-footer">
+    <div class="footer-inner">
+      <div class="totals-stack">
+        <span class="total-sub" id="footer-count">No carrinho (0/0):</span>
+        <span class="total-main" id="footer-checked-total">R$ 0,00</span>
+        <span class="total-sub" id="footer-all-total">Lista completa: R$ 0,00</span>
+      </div>
+      <div id="footer-action-slot">
+        <button type="button" class="btn btn-yellow" id="btn-open-finish">Encerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: ENCERRAR COMPRA -->
+  <div class="modal-backdrop" id="modal-finish" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal">
+      <h2 id="modal-title">Encerrar Compra</h2>
+      <p class="hint">Informe o mercado para salvar no histórico e habilitar comparações futuras.</p>
+
+      <div class="modal-summary">
+        <span id="modal-summary-items">0 itens pegos</span>
+        <span id="modal-summary-total">R$ 0,00</span>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="market-name">Nome do mercado *</label>
+        <input type="text" id="market-name" list="known-markets" placeholder="Ex.: Angeloni, Komprão, Fort..." autocomplete="off" />
+        <datalist id="known-markets"></datalist>
+      </div>
+
+      <div class="geo-box">
+        <div class="geo-status" id="geo-status">Obtendo geolocalização...</div>
+        <div id="geo-coords" style="color: var(--muted);">Aguardando permissão de GPS.</div>
+        <button type="button" class="btn btn-outline btn-sm" id="btn-retry-geo" style="margin-top:8px; display:none;">
+          Capturar GPS novamente
+        </button>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline btn-sm" id="btn-cancel-finish">Cancelar</button>
+        <button type="button" class="btn btn-primary btn-sm" id="btn-confirm-finish" style="width:auto;">
+          Salvar Compra
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      // =========================================================
+      // 1. PWA BOOTSTRAP (Ícones PNG + Manifest dinâmico + SW)
+      // =========================================================
+      function createIconDataUrl(size) {
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+
+        // Fundo verde arredondado
+        ctx.fillStyle = '#166534';
+        ctx.fillRect(0, 0, size, size);
+
+        // Anel amarelo
+        ctx.strokeStyle = '#facc15';
+        ctx.lineWidth = Math.max(8, size * 0.06);
+        ctx.beginPath();
+        ctx.arc(size / 2, size / 2, size * 0.36, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // Check branco central
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = Math.max(10, size * 0.085);
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.beginPath();
+        ctx.moveTo(size * 0.31, size * 0.52);
+        ctx.lineTo(size * 0.45, size * 0.65);
+        ctx.lineTo(size * 0.70, size * 0.37);
+        ctx.stroke();
+
+        return canvas.toDataURL('image/png');
+      }
+
+      function setupPWA() {
+        const icon192 = createIconDataUrl(192);
+        const icon512 = createIconDataUrl(512);
+
+        // Apple touch icon e favicon
+        const appleLink = document.createElement('link');
+        appleLink.rel = 'apple-touch-icon';
+        appleLink.href = icon192;
+        document.head.appendChild(appleLink);
+
+        const favicon = document.createElement('link');
+        favicon.rel = 'icon';
+        favicon.type = 'image/png';
+        favicon.href = icon192;
+        document.head.appendChild(favicon);
+
+        // Manifest com URLs absolutas (obrigatório quando carregado via Blob)
+        const baseScope = new URL('./', window.location.href).href;
+        const manifest = {
+          name: 'Mercado Check - Lista de Compras',
+          short_name: 'Mercado Check',
+          description: 'Lista de compras offline com conferência de caixa e histórico de preços.',
+          start_url: window.location.href,
+          scope: baseScope,
+          display: 'standalone',
+          orientation: 'portrait',
+          background_color: '#f4f7f5',
+          theme_color: '#166534',
+          icons: [
+            { src: icon192, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
+            { src: icon512, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+          ]
+        };
+
+        const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+        const manifestLink = document.createElement('link');
+        manifestLink.rel = 'manifest';
+        manifestLink.href = URL.createObjectURL(manifestBlob);
+        document.head.appendChild(manifestLink);
+
+        // Alerta de contexto inseguro (file:// ou http:// remoto)
+        if (!window.isSecureContext) {
+          document.getElementById('insecure-banner').style.display = 'block';
+        }
+
+        // Registro do Service Worker externo (sw.js na mesma pasta)
+        if ('serviceWorker' in navigator && window.isSecureContext) {
+          navigator.serviceWorker.register('./sw.js').catch(() => {
+            // Sem sw.js na pasta: o app segue funcionando, mas o Chrome pode exigir sw.js para o prompt nativo.
+          });
+        }
+      }
+
+      // Captura do prompt nativo de instalação (Chrome Android & Desktop)
+      let deferredInstallPrompt = null;
+      const installBtn = document.getElementById('btn-install-pwa');
+
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        installBtn.style.display = 'inline-flex';
+      });
+
+      installBtn.addEventListener('click', async () => {
+        if (!deferredInstallPrompt) return;
+        deferredInstallPrompt.prompt();
+        const { outcome } = await deferredInstallPrompt.userChoice;
+        if (outcome === 'accepted') {
+          installBtn.style.display = 'none';
+        }
+        deferredInstallPrompt = null;
+      });
+
+      window.addEventListener('appinstalled', () => {
+        installBtn.style.display = 'none';
+        deferredInstallPrompt = null;
+      });
+
+      setupPWA();
+
+      // =========================================================
+      // 2. ESTADO E UTILITÁRIOS DO APP
+      // =========================================================
+      const STORAGE_KEY = 'mercado_check_purchases_v1';
+
+      let purchases = loadPurchases();
+      let currentPurchaseId = null;
+      let historyFilter = 'all';
+      let capturedLocation = null;
+
+      const uid = () =>
+        (crypto.randomUUID ? crypto.randomUUID() : 'id-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8));
+
+      const normalizeText = (str) =>
+        String(str || '')
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .toLowerCase()
+          .trim()
+          .replace(/\s+/g, ' ');
+
+      const escapeHtml = (str) =>
+        String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+
+      const parseNumber = (val) => {
+        const cleaned = String(val || '').replace(',', '.').replace(/[^0-9.]/g, '');
+        const num = parseFloat(cleaned);
+        return Number.isFinite(num) && num >= 0 ? num : 0;
+      };
+
+      const round2 = (num) => Math.round((num + Number.EPSILON) * 100) / 100;
+
+      const formatBRL = (num) =>
+        (Number(num) || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+      const formatDateTime = (iso) => {
+        if (!iso) return '';
+        return new Date(iso).toLocaleString('pt-BR', {
+          day: '2-digit',
+          month: '2-digit',
+          year: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit'
+        });
+      };
+
+      function loadPurchases() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          const parsed = raw ? JSON.parse(raw) : [];
+          return Array.isArray(parsed) ? parsed : [];
+        } catch {
+          return [];
+        }
+      }
+
+      function savePurchases() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(purchases));
+        updateHeaderBadge();
+      }
+
+      function getCurrentPurchase() {
+        return purchases.find((p) => p.id === currentPurchaseId) || null;
+      }
+
+      function parseLineToItem(line) {
+        const trimmed = line.trim();
+        let qty = 1;
+        let name = trimmed;
+
+        const match = trimmed.match(/^(\d+(?:[.,]\d+)?)\s*[xX]?\s+(.+)$/);
+        if (match) {
+          const parsedQty = parseNumber(match[1]);
+          if (parsedQty > 0) {
+            qty = parsedQty;
+            name = match[2].trim();
+          }
+        }
+
+        return {
+          id: uid(),
+          name,
+          normalizedName: normalizeText(name),
+          qty,
+          unitPrice: 0,
+          subtotal: 0,
+          checked: false
+        };
+      }
+
+      function recalculateTotals(purchase) {
+        let checkedTotal = 0;
+        let allTotal = 0;
+        let checkedCount = 0;
+
+        for (const item of purchase.items) {
+          item.subtotal = round2((Number(item.qty) || 0) * (Number(item.unitPrice) || 0));
+          allTotal = round2(allTotal + item.subtotal);
+          if (item.checked) {
+            checkedTotal = round2(checkedTotal + item.subtotal);
+            checkedCount += 1;
+          }
+        }
+
+        purchase.totals = {
+          checkedTotal,
+          allTotal,
+          checkedCount,
+          totalCount: purchase.items.length
+        };
+        purchase.updatedAt = new Date().toISOString();
+      }
+
+      // =========================================================
+      // 3. NAVEGAÇÃO E RENDERIZAÇÃO
+      // =========================================================
+      const views = {
+        new: document.getElementById('view-new'),
+        shop: document.getElementById('view-shop'),
+        history: document.getElementById('view-history')
+      };
+
+      const navNew = document.getElementById('nav-new');
+      const navHistory = document.getElementById('nav-history');
+      const historyCountEl = document.getElementById('history-count');
+      const stickyFooter = document.getElementById('sticky-footer');
+
+      function updateHeaderBadge() {
+        historyCountEl.textContent = purchases.length;
+      }
+
+      function switchView(viewName) {
+        Object.entries(views).forEach(([name, el]) => {
+          el.classList.toggle('active', name === viewName);
+        });
+
+        navNew.classList.toggle('active', viewName === 'new');
+        navHistory.classList.toggle('active', viewName === 'history');
+        stickyFooter.classList.toggle('visible', viewName === 'shop');
+
+        if (viewName === 'new') renderOpenResumeBanner();
+        if (viewName === 'history') renderHistory();
+        if (viewName === 'shop') renderShopView();
+
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+
+      function renderOpenResumeBanner() {
+        const slot = document.getElementById('open-resume-slot');
+        const openPurchase = purchases.find((p) => p.status === 'open');
+        if (!openPurchase) {
+          slot.innerHTML = '';
+          return;
+        }
+        slot.innerHTML = `
+          <div class="resume-banner">
+            <div>
+              <strong>Compra em andamento: ${escapeHtml(openPurchase.title)}</strong>
+              <span>${openPurchase.totals.checkedCount}/${openPurchase.totals.totalCount} pegos • ${formatBRL(openPurchase.totals.checkedTotal)}</span>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" style="width:auto;" id="btn-resume-open">Continuar</button>
+          </div>
+        `;
+        document.getElementById('btn-resume-open').addEventListener('click', () => {
+          currentPurchaseId = openPurchase.id;
+          switchView('shop');
+        });
+      }
+
+      document.getElementById('btn-create-list').addEventListener('click', () => {
+        const rawText = document.getElementById('list-raw').value;
+        const lines = rawText.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+
+        if (lines.length === 0) {
+          alert('Digite ou cole pelo menos um item na lista.');
+          document.getElementById('list-raw').focus();
+          return;
+        }
+
+        const customTitle = document.getElementById('list-title').value.trim();
+        const now = new Date().toISOString();
+        const defaultTitle = 'Lista ' + new Date().toLocaleDateString('pt-BR');
+
+        const purchase = {
+          id: uid(),
+          schemaVersion: 1,
+          title: customTitle || defaultTitle,
+          status: 'open',
+          createdAt: now,
+          updatedAt: now,
+          finishedAt: null,
+          market: null,
+          location: null,
+          items: lines.map(parseLineToItem),
+          totals: { checkedTotal: 0, allTotal: 0, checkedCount: 0, totalCount: lines.length }
+        };
+
+        recalculateTotals(purchase);
+        purchases.unshift(purchase);
+        savePurchases();
+
+        document.getElementById('list-title').value = '';
+        document.getElementById('list-raw').value = '';
+
+        currentPurchaseId = purchase.id;
+        switchView('shop');
+      });
+
+      function renderShopView() {
+        const p = getCurrentPurchase();
+        if (!p) {
+          switchView('history');
+          return;
+        }
+
+        const isFinished = p.status === 'finished';
+
+        document.getElementById('shop-title').textContent =
+          isFinished && p.market ? p.market.name : p.title;
+
+        const badge = document.getElementById('shop-badge');
+        badge.textContent = isFinished ? 'Finalizada' : 'Em andamento';
+        badge.className = 'badge ' + (isFinished ? 'badge-finished' : 'badge-open');
+
+        const finishedMeta = document.getElementById('shop-finished-meta');
+        if (isFinished) {
+          const geoHtml = p.location
+            ? `<a href="https://maps.google.com/?q=${p.location.lat},${p.location.lng}" target="_blank" rel="noopener">Ver no mapa (${p.location.lat.toFixed(5)}, ${p.location.lng.toFixed(5)})</a>`
+            : 'GPS não informado';
+          finishedMeta.style.display = 'block';
+          finishedMeta.innerHTML = `
+            <div><strong>Lista:</strong> ${escapeHtml(p.title)}</div>
+            <div><strong>Encerrada em:</strong> ${formatDateTime(p.finishedAt)}</div>
+            <div><strong>Localização:</strong> ${geoHtml}</div>
+          `;
+        } else {
+          finishedMeta.style.display = 'none';
+        }
+
+        document.getElementById('quick-add-box').style.display = isFinished ? 'none' : 'flex';
+
+        const listEl = document.getElementById('item-list');
+        if (p.items.length === 0) {
+          listEl.innerHTML = '<div class="card empty-state">Nenhum item nesta lista.</div>';
+        } else {
+          listEl.innerHTML = p.items
+            .map((item) => {
+              const priceDisplay = item.unitPrice > 0 ? String(item.unitPrice).replace('.', ',') : '';
+              return `
+                <div class="item-card ${item.checked ? 'checked' : ''}" data-item-id="${item.id}">
+                  <div class="item-top">
+                    <input type="checkbox" class="item-check" ${item.checked ? 'checked' : ''} ${isFinished ? 'disabled' : ''} />
+                    <span class="item-name">${escapeHtml(item.name)}</span>
+                    ${isFinished ? '' : '<button type="button" class="item-remove" title="Remover item">&times;</button>'}
+                  </div>
+                  <div class="item-controls">
+                    <div>
+                      <span class="mini-label">Qtd</span>
+                      <input type="text" inputmode="decimal" class="input-qty" value="${String(item.qty).replace('.', ',')}" ${isFinished ? 'disabled' : ''} />
+                    </div>
+                    <div>
+                      <span class="mini-label">Preço un. (R$)</span>
+                      <input type="text" inputmode="decimal" class="input-price" placeholder="0,00" value="${priceDisplay}" ${isFinished ? 'disabled' : ''} />
+                    </div>
+                    <div class="item-subtotal-box">
+                      <span class="mini-label">Subtotal</span>
+                      <div class="item-subtotal-val">${formatBRL(item.subtotal)}</div>
+                    </div>
+                  </div>
+                </div>
+              `;
+            })
+            .join('');
+        }
+
+        const actionSlot = document.getElementById('footer-action-slot');
+        if (isFinished) {
+          actionSlot.innerHTML = '<button type="button" class="btn btn-outline btn-sm" id="btn-reopen-purchase" style="background:#fff;">Reabrir</button>';
+          document.getElementById('btn-reopen-purchase').addEventListener('click', () => {
+            p.status = 'open';
+            p.finishedAt = null;
+            savePurchases();
+            renderShopView();
+          });
+        } else {
+          actionSlot.innerHTML = '<button type="button" class="btn btn-yellow" id="btn-open-finish">Encerrar</button>';
+          document.getElementById('btn-open-finish').addEventListener('click', openFinishModal);
+        }
+
+        updateShopTotalsUI(p);
+      }
+
+      function updateShopTotalsUI(p) {
+        const { checkedTotal, allTotal, checkedCount, totalCount } = p.totals;
+        const pct = totalCount > 0 ? Math.round((checkedCount / totalCount) * 100) : 0;
+
+        document.getElementById('progress-fill').style.width = pct + '%';
+        document.getElementById('progress-text').textContent = `${checkedCount} de ${totalCount} itens pegos`;
+        document.getElementById('progress-pct').textContent = `${pct}%`;
+
+        document.getElementById('footer-count').textContent = `No carrinho (${checkedCount}/${totalCount}):`;
+        document.getElementById('footer-checked-total').textContent = formatBRL(checkedTotal);
+        document.getElementById('footer-all-total').textContent = `Total da lista: ${formatBRL(allTotal)}`;
+      }
+
+      const itemListEl = document.getElementById('item-list');
+
+      itemListEl.addEventListener('input', (e) => {
+        const card = e.target.closest('.item-card');
+        if (!card) return;
+        const p = getCurrentPurchase();
+        if (!p || p.status === 'finished') return;
+
+        const item = p.items.find((i) => i.id === card.dataset.itemId);
+        if (!item) return;
+
+        if (e.target.classList.contains('input-qty')) {
+          item.qty = parseNumber(e.target.value);
+        } else if (e.target.classList.contains('input-price')) {
+          item.unitPrice = parseNumber(e.target.value);
+        } else {
+          return;
+        }
+
+        recalculateTotals(p);
+        savePurchases();
+
+        card.querySelector('.item-subtotal-val').textContent = formatBRL(item.subtotal);
+        updateShopTotalsUI(p);
+      });
+
+      itemListEl.addEventListener('change', (e) => {
+        if (!e.target.classList.contains('item-check')) return;
+        const card = e.target.closest('.item-card');
+        const p = getCurrentPurchase();
+        if (!p || p.status === 'finished') return;
+
+        const item = p.items.find((i) => i.id === card.dataset.itemId);
+        if (!item) return;
+
+        item.checked = e.target.checked;
+        card.classList.toggle('checked', item.checked);
+
+        recalculateTotals(p);
+        savePurchases();
+        updateShopTotalsUI(p);
+      });
+
+      itemListEl.addEventListener('click', (e) => {
+        const card = e.target.closest('.item-card');
+        if (!card) return;
+        const p = getCurrentPurchase();
+        if (!p || p.status === 'finished') return;
+
+        if (e.target.classList.contains('item-name')) {
+          const cb = card.querySelector('.item-check');
+          cb.checked = !cb.checked;
+          cb.dispatchEvent(new Event('change', { bubbles: true }));
+          return;
+        }
+
+        if (e.target.classList.contains('item-remove')) {
+          p.items = p.items.filter((i) => i.id !== card.dataset.itemId);
+          recalculateTotals(p);
+          savePurchases();
+          renderShopView();
+        }
+      });
+
+      function addQuickItem() {
+        const input = document.getElementById('quick-add-input');
+        const text = input.value.trim();
+        const p = getCurrentPurchase();
+        if (!text || !p || p.status === 'finished') return;
+
+        p.items.push(parseLineToItem(text));
+        recalculateTotals(p);
+        savePurchases();
+        input.value = '';
+        renderShopView();
+      }
+
+      document.getElementById('btn-quick-add').addEventListener('click', addQuickItem);
+      document.getElementById('quick-add-input').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          addQuickItem();
+        }
+      });
+
+      // =========================================================
+      // 4. MODAL DE ENCERRAMENTO + GPS ROBUSTO PARA CHROME ANDROID
+      // =========================================================
+      const modalFinish = document.getElementById('modal-finish');
+      const marketInput = document.getElementById('market-name');
+      const geoStatusEl = document.getElementById('geo-status');
+      const geoCoordsEl = document.getElementById('geo-coords');
+      const retryGeoBtn = document.getElementById('btn-retry-geo');
+
+      function populateKnownMarkets() {
+        const names = new Set();
+        purchases.forEach((p) => {
+          if (p.market && p.market.name) names.add(p.market.name);
+        });
+        document.getElementById('known-markets').innerHTML = [...names]
+          .sort((a, b) => a.localeCompare(b, 'pt-BR'))
+          .map((n) => `<option value="${escapeHtml(n)}"></option>`)
+          .join('');
+      }
+
+      function getPositionPromise(options) {
+        return new Promise((resolve, reject) => {
+          navigator.geolocation.getCurrentPosition(resolve, reject, options);
+        });
+      }
+
+      async function requestGeolocation() {
+        capturedLocation = null;
+        retryGeoBtn.style.display = 'none';
+
+        if (!window.isSecureContext) {
+          geoStatusEl.textContent = 'GPS bloqueado (conexão não segura)';
+          geoCoordsEl.textContent = 'O Chrome Android exige HTTPS ou localhost para liberar o GPS.';
+          return;
+        }
+
+        if (!('geolocation' in navigator)) {
+          geoStatusEl.textContent = 'Geolocalização indisponível neste navegador.';
+          geoCoordsEl.textContent = 'Você pode salvar a compra normalmente.';
+          return;
+        }
+
+        geoStatusEl.textContent = 'Buscando sinal de GPS (alta precisão)...';
+        geoCoordsEl.textContent = 'Confirme a permissão de localização se o Chrome solicitar.';
+
+        try {
+          // Tentativa 1: GPS de alta precisão
+          const pos = await getPositionPromise({
+            enableHighAccuracy: true,
+            timeout: 10000,
+            maximumAge: 30000
+          });
+          applyLocation(pos, 'GPS');
+        } catch (err) {
+          // Se o usuário negou explicitamente (code 1), não insiste em fallback
+          if (err.code === 1) {
+            geoStatusEl.textContent = 'Permissão de localização negada.';
+            geoCoordsEl.textContent = 'No Chrome Android: toque no cadeado/ícone da barra de endereço > Permissões > Localização > Permitir.';
+            retryGeoBtn.style.display = 'inline-flex';
+            return;
+          }
+
+          // Tentativa 2 (Fallback indoor para telhado de supermercado): Wi-Fi / torre celular
+          geoStatusEl.textContent = 'Sinal GPS fraco. Tentando localização por rede/Wi-Fi...';
+          try {
+            const posFallback = await getPositionPromise({
+              enableHighAccuracy: false,
+              timeout: 12000,
+              maximumAge: 120000
+            });
+            applyLocation(posFallback, 'Rede/Wi-Fi');
+          } catch (err2) {
+            geoStatusEl.textContent = 'Não foi possível obter a localização.';
+            geoCoordsEl.textContent = 'Verifique se o GPS do Android está ligado. Você pode salvar sem coordenadas.';
+            retryGeoBtn.style.display = 'inline-flex';
+          }
+        }
+      }
+
+      function applyLocation(pos, source) {
+        capturedLocation = {
+          lat: pos.coords.latitude,
+          lng: pos.coords.longitude,
+          accuracy: Math.round(pos.coords.accuracy),
+          source,
+          capturedAt: new Date().toISOString()
+        };
+        geoStatusEl.textContent = `Localização capturada (${source})`;
+        geoCoordsEl.textContent = `Lat: ${capturedLocation.lat.toFixed(5)} | Lng: ${capturedLocation.lng.toFixed(5)} (±${capturedLocation.accuracy}m)`;
+        retryGeoBtn.style.display = 'inline-flex';
+      }
+
+      function openFinishModal() {
+        const p = getCurrentPurchase();
+        if (!p) return;
+
+        populateKnownMarkets();
+        marketInput.value = p.market ? p.market.name : '';
+        document.getElementById('modal-summary-items').textContent =
+          `${p.totals.checkedCount} de ${p.totals.totalCount} itens pegos`;
+        document.getElementById('modal-summary-total').textContent = formatBRL(p.totals.checkedTotal);
+
+        modalFinish.classList.add('open');
+        // Dispara dentro do clique do usuário para garantir o prompt de permissão no Android
+        requestGeolocation();
+        setTimeout(() => marketInput.focus(), 60);
+      }
+
+      function closeFinishModal() {
+        modalFinish.classList.remove('open');
+      }
+
+      retryGeoBtn.addEventListener('click', requestGeolocation);
+      document.getElementById('btn-cancel-finish').addEventListener('click', closeFinishModal);
+
+      document.getElementById('btn-confirm-finish').addEventListener('click', () => {
+        const p = getCurrentPurchase();
+        if (!p) return;
+
+        const marketName = marketInput.value.trim();
+        if (!marketName) {
+          alert('Informe o nome do mercado para encerrar a compra.');
+          marketInput.focus();
+          return;
+        }
+
+        p.market = {
+          name: marketName,
+          normalizedName: normalizeText(marketName)
+        };
+        p.location = capturedLocation;
+        p.status = 'finished';
+        p.finishedAt = new Date().toISOString();
+
+        recalculateTotals(p);
+        savePurchases();
+        closeFinishModal();
+        switchView('history');
+      });
+
+      // =========================================================
+      // 5. MINHAS COMPRAS (HISTÓRICO)
+      // =========================================================
+      function renderHistory() {
+        const container = document.getElementById('history-list');
+        const filtered = purchases.filter((p) => {
+          if (historyFilter === 'all') return true;
+          return p.status === historyFilter;
+        });
+
+        if (filtered.length === 0) {
+          container.innerHTML = `
+            <div class="card empty-state">
+              <p style="margin:0 0 12px 0;">Nenhuma compra encontrada neste filtro.</p>
+              <button type="button" class="btn btn-primary btn-sm" style="width:auto;" id="btn-empty-new">Criar Nova Lista</button>
+            </div>
+          `;
+          document.getElementById('btn-empty-new').addEventListener('click', () => switchView('new'));
+          return;
+        }
+
+        container.innerHTML = filtered
+          .map((p) => {
+            const isFinished = p.status === 'finished';
+            const heading = isFinished && p.market ? p.market.name : p.title;
+            const dateLine = isFinished
+              ? `Finalizada em ${formatDateTime(p.finishedAt)}`
+              : `Criada em ${formatDateTime(p.createdAt)}`;
+            const geoHtml = p.location
+              ? `<a href="https://maps.google.com/?q=${p.location.lat},${p.location.lng}" target="_blank" rel="noopener">GPS: ${p.location.lat.toFixed(5)}, ${p.location.lng.toFixed(5)}</a>`
+              : isFinished
+                ? 'Sem GPS registrado'
+                : '';
+
+            return `
+              <article class="history-card ${isFinished ? 'finished' : 'open'}" data-id="${p.id}">
+                <div class="history-top">
+                  <div class="history-title">${escapeHtml(heading)}</div>
+                  <span class="badge ${isFinished ? 'badge-finished' : 'badge-open'}">
+                    ${isFinished ? 'Finalizada' : 'Em andamento'}
+                  </span>
+                </div>
+                <div class="history-meta">
+                  ${isFinished && p.market ? `<span>Lista: ${escapeHtml(p.title)}</span>` : ''}
+                  <span>${dateLine}</span>
+                  <span>${p.totals.checkedCount}/${p.totals.totalCount} itens pegos</span>
+                  ${geoHtml ? `<span>${geoHtml}</span>` : ''}
+                </div>
+                <div class="history-total">Total no carrinho: ${formatBRL(p.totals.checkedTotal)}</div>
+                <div class="history-actions">
+                  <button type="button" class="btn btn-primary btn-sm act-open" style="width:auto;">
+                    ${isFinished ? 'Ver detalhes' : 'Continuar'}
+                  </button>
+                  <button type="button" class="btn btn-outline btn-sm act-duplicate">Duplicar lista</button>
+                  <button type="button" class="btn btn-danger-ghost act-delete">Excluir</button>
+                </div>
+              </article>
+            `;
+          })
+          .join('');
+      }
+
+      document.getElementById('history-list').addEventListener('click', (e) => {
+        const card = e.target.closest('.history-card');
+        if (!card) return;
+        const id = card.dataset.id;
+        const p = purchases.find((x) => x.id === id);
+        if (!p) return;
+
+        if (e.target.classList.contains('act-open')) {
+          currentPurchaseId = p.id;
+          switchView('shop');
+        } else if (e.target.classList.contains('act-duplicate')) {
+          const now = new Date().toISOString();
+          const clone = {
+            id: uid(),
+            schemaVersion: 1,
+            title: `${p.title} (cópia)`,
+            status: 'open',
+            createdAt: now,
+            updatedAt: now,
+            finishedAt: null,
+            market: null,
+            location: null,
+            items: p.items.map((i) => ({
+              id: uid(),
+              name: i.name,
+              normalizedName: i.normalizedName || normalizeText(i.name),
+              qty: i.qty,
+              unitPrice: 0,
+              subtotal: 0,
+              checked: false
+            })),
+            totals: { checkedTotal: 0, allTotal: 0, checkedCount: 0, totalCount: p.items.length }
+          };
+          purchases.unshift(clone);
+          savePurchases();
+          currentPurchaseId = clone.id;
+          switchView('shop');
+        } else if (e.target.classList.contains('act-delete')) {
+          if (confirm(`Excluir "${p.market ? p.market.name : p.title}"?`)) {
+            purchases = purchases.filter((x) => x.id !== id);
+            if (currentPurchaseId === id) currentPurchaseId = null;
+            savePurchases();
+            renderHistory();
+          }
+        }
+      });
+
+      document.querySelectorAll('.filter-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          historyFilter = btn.dataset.filter;
+          document.querySelectorAll('.filter-pill').forEach((b) =>
+            b.classList.toggle('active', b === btn)
+          );
+          renderHistory();
+        });
+      });
+
+      document.getElementById('btn-export-json').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(purchases, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `minhas-compras-${new Date().toISOString().slice(0, 10)}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      navNew.addEventListener('click', () => switchView('new'));
+      navHistory.addEventListener('click', () => switchView('history'));
+      document.getElementById('btn-back-history').addEventListener('click', () => switchView('history'));
+
+      updateHeaderBadge();
+      switchView('new');
+    })();
+  </script>
+</body>
+</html>
