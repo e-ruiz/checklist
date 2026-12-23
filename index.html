@@ -3,35 +3,107 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#166534" />
+  <meta name="theme-color" id="meta-theme-color" content="#1d4ed8" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Mercado Check" />
-  <title>Mercado Check</title>
+  <meta name="apple-mobile-web-app-title" content="Checklist" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <title>Checklist</title>
+  <script>
+    // Aplica o tema antes da renderização para evitar flash branco
+    (() => {
+      const saved = localStorage.getItem('checklist_theme');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const theme = saved || (prefersDark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
   <style>
     :root {
-      --green-900: #0f4c29;
-      --green-700: #166534;
-      --green-600: #1b7a43;
-      --green-500: #229954;
-      --green-100: #e7f6ed;
-      --green-50: #f3faf6;
+      --blue-900: #1e3a8a;
+      --blue-700: #1d4ed8;
+      --blue-600: #2563eb;
+      --blue-500: #3b82f6;
+      --blue-100: #dbeafe;
+      --blue-50: #eff6ff;
 
-      --yellow-500: #eab308;
-      --yellow-400: #facc15;
-      --yellow-100: #fef9c3;
+      --orange-600: #ea580c;
+      --orange-500: #f97316;
+      --orange-400: #fb923c;
+      --orange-100: #ffedd5;
+      --orange-text: #9a3412;
 
-      --white: #ffffff;
-      --bg: #f4f7f5;
-      --border: #d8e5dd;
-      --text: #16241c;
-      --muted: #54695d;
-      --danger: #b91c1c;
+      --surface: #ffffff;
+      --surface-alt: #f9fafb;
+      --bg: #f3f4f6;
+      --border: #d1d5db;
+      --text: #111827;
+      --heading: #1e3a8a;
+      --muted: #6b7280;
+      --input-bg: #ffffff;
+
+      --header-bg: #1d4ed8;
+      --footer-bg: #1e3a8a;
+      --checked-bg: #eff6ff;
+      --checked-border: #3b82f6;
+      --checked-text: #1e3a8a;
+
+      --subtotal-bg: #ffedd5;
+      --subtotal-border: rgba(249, 115, 22, 0.45);
+      --subtotal-label: #9a3412;
+
+      --badge-open-bg: #ffedd5;
+      --badge-open-text: #9a3412;
+      --badge-open-border: #f97316;
+
+      --badge-done-bg: #dbeafe;
+      --badge-done-text: #1e3a8a;
+      --badge-done-border: #3b82f6;
+
+      --danger: #dc2626;
       --danger-bg: #fee2e2;
+      --danger-border: #fca5a5;
 
       --radius: 12px;
-      --shadow: 0 2px 8px rgba(15, 76, 41, 0.08);
+      --shadow: 0 2px 8px rgba(17, 24, 39, 0.08);
+    }
+
+    [data-theme="dark"] {
+      --surface: #1e293b;
+      --surface-alt: #0f172a;
+      --bg: #0f172a;
+      --border: #334155;
+      --text: #f1f5f9;
+      --heading: #93c5fd;
+      --muted: #94a3b8;
+      --input-bg: #0f172a;
+
+      --header-bg: #1e293b;
+      --footer-bg: #0b1220;
+      --checked-bg: #172554;
+      --checked-border: #3b82f6;
+      --checked-text: #bfdbfe;
+
+      --subtotal-bg: rgba(249, 115, 22, 0.16);
+      --subtotal-border: rgba(251, 146, 60, 0.45);
+      --subtotal-label: #fdba74;
+
+      --badge-open-bg: rgba(249, 115, 22, 0.18);
+      --badge-open-text: #fdba74;
+      --badge-open-border: #f97316;
+
+      --badge-done-bg: rgba(59, 130, 246, 0.2);
+      --badge-done-text: #93c5fd;
+      --badge-done-border: #3b82f6;
+
+      --danger: #f87171;
+      --danger-bg: rgba(220, 38, 38, 0.18);
+      --danger-border: rgba(248, 113, 113, 0.45);
+
+      --shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
     }
 
     * {
@@ -45,22 +117,24 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.4;
-      padding-bottom: 110px;
+      padding-bottom: 112px;
+      transition: background 0.2s, color 0.2s;
     }
 
     header {
       position: sticky;
       top: 0;
       z-index: 20;
-      background: var(--green-700);
-      color: var(--white);
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.14);
+      background: var(--header-bg);
+      color: #ffffff;
+      border-bottom: 2px solid var(--orange-500);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
     }
 
     .header-inner {
       max-width: 720px;
       margin: 0 auto;
-      padding: 12px 14px;
+      padding: 11px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -81,7 +155,7 @@
       width: 12px;
       height: 12px;
       border-radius: 50%;
-      background: var(--yellow-400);
+      background: var(--orange-500);
       flex-shrink: 0;
     }
 
@@ -94,10 +168,10 @@
     .nav-btn {
       border: 1.5px solid rgba(255, 255, 255, 0.28);
       background: transparent;
-      color: var(--white);
+      color: #ffffff;
       padding: 7px 11px;
       border-radius: 999px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
@@ -107,29 +181,29 @@
     }
 
     .nav-btn.active {
-      background: var(--yellow-400);
-      color: var(--green-900);
-      border-color: var(--yellow-400);
+      background: var(--orange-500);
+      color: #ffffff;
+      border-color: var(--orange-500);
     }
 
     .nav-btn.install-btn {
-      background: var(--white);
-      color: var(--green-900);
-      border-color: var(--white);
+      background: #ffffff;
+      color: var(--blue-900);
+      border-color: #ffffff;
       display: none;
     }
 
+    .nav-btn.icon-only {
+      padding: 7px 9px;
+      line-height: 1;
+    }
+
     .nav-badge {
-      background: rgba(15, 76, 41, 0.25);
-      color: inherit;
+      background: rgba(15, 23, 42, 0.3);
+      color: #ffffff;
       font-size: 0.74rem;
       padding: 1px 6px;
       border-radius: 999px;
-    }
-
-    .nav-btn.active .nav-badge {
-      background: var(--green-900);
-      color: var(--white);
     }
 
     main {
@@ -147,7 +221,7 @@
     }
 
     .card {
-      background: var(--white);
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 16px;
@@ -157,7 +231,7 @@
 
     h1, h2, h3 {
       margin: 0 0 10px 0;
-      color: var(--green-900);
+      color: var(--heading);
     }
 
     h2 {
@@ -170,11 +244,19 @@
       color: var(--muted);
     }
 
+    code {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 1px 5px;
+      border-radius: 5px;
+      font-size: 0.85em;
+    }
+
     label.field-label {
       display: block;
       font-size: 0.85rem;
       font-weight: 700;
-      color: var(--green-900);
+      color: var(--heading);
       margin-bottom: 6px;
     }
 
@@ -188,15 +270,20 @@
       font: inherit;
       font-size: 0.96rem;
       color: var(--text);
-      background: var(--white);
+      background: var(--input-bg);
       outline: none;
       transition: border-color 0.15s, box-shadow 0.15s;
     }
 
     input:focus,
     textarea:focus {
-      border-color: var(--green-600);
-      box-shadow: 0 0 0 3px rgba(27, 122, 67, 0.14);
+      border-color: var(--blue-500);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.22);
+    }
+
+    input:disabled {
+      opacity: 0.72;
+      cursor: not-allowed;
     }
 
     textarea {
@@ -221,7 +308,7 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      transition: transform 0.06s;
+      transition: transform 0.06s, filter 0.15s;
     }
 
     .btn:active {
@@ -229,20 +316,20 @@
     }
 
     .btn-primary {
-      background: var(--green-600);
-      color: var(--white);
+      background: var(--blue-600);
+      color: #ffffff;
       width: 100%;
     }
 
-    .btn-yellow {
-      background: var(--yellow-400);
-      color: var(--green-900);
+    .btn-accent {
+      background: var(--orange-500);
+      color: #ffffff;
     }
 
     .btn-outline {
-      background: var(--white);
-      color: var(--green-700);
-      border: 1.5px solid var(--green-600);
+      background: var(--surface);
+      color: var(--heading);
+      border: 1.5px solid var(--blue-500);
     }
 
     .btn-danger-ghost {
@@ -259,8 +346,8 @@
     }
 
     .resume-banner {
-      background: var(--yellow-100);
-      border: 1.5px solid var(--yellow-500);
+      background: var(--subtotal-bg);
+      border: 1.5px solid var(--orange-500);
       border-radius: var(--radius);
       padding: 12px 14px;
       margin-bottom: 14px;
@@ -271,7 +358,7 @@
     }
 
     .resume-banner strong {
-      color: var(--green-900);
+      color: var(--text);
       display: block;
       font-size: 0.92rem;
     }
@@ -283,7 +370,7 @@
 
     .warn-banner {
       background: var(--danger-bg);
-      border: 1px solid #fca5a5;
+      border: 1px solid var(--danger-border);
       color: var(--danger);
       border-radius: var(--radius);
       padding: 10px 12px;
@@ -312,20 +399,20 @@
     }
 
     .badge-open {
-      background: var(--yellow-100);
-      color: #854d0e;
-      border: 1px solid var(--yellow-500);
+      background: var(--badge-open-bg);
+      color: var(--badge-open-text);
+      border: 1px solid var(--badge-open-border);
     }
 
     .badge-finished {
-      background: var(--green-100);
-      color: var(--green-900);
-      border: 1px solid var(--green-500);
+      background: var(--badge-done-bg);
+      color: var(--badge-done-text);
+      border: 1px solid var(--badge-done-border);
     }
 
     .progress-track {
       height: 8px;
-      background: var(--green-100);
+      background: var(--border);
       border-radius: 999px;
       overflow: hidden;
       margin: 8px 0 4px;
@@ -333,7 +420,7 @@
 
     .progress-fill {
       height: 100%;
-      background: var(--green-500);
+      background: var(--blue-500);
       width: 0%;
       transition: width 0.2s ease;
     }
@@ -363,7 +450,7 @@
     }
 
     .item-card {
-      background: var(--white);
+      background: var(--surface);
       border: 1.5px solid var(--border);
       border-radius: var(--radius);
       padding: 12px;
@@ -372,8 +459,8 @@
     }
 
     .item-card.checked {
-      background: var(--green-50);
-      border-color: var(--green-500);
+      background: var(--checked-bg);
+      border-color: var(--checked-border);
     }
 
     .item-top {
@@ -387,7 +474,7 @@
       width: 24px;
       height: 24px;
       margin: 1px 0 0 0;
-      accent-color: var(--green-600);
+      accent-color: var(--blue-600);
       cursor: pointer;
       flex-shrink: 0;
     }
@@ -401,9 +488,9 @@
     }
 
     .item-card.checked .item-name {
-      color: var(--green-900);
+      color: var(--checked-text);
       text-decoration: line-through;
-      text-decoration-color: rgba(22, 101, 52, 0.45);
+      opacity: 0.85;
     }
 
     .item-remove {
@@ -448,20 +535,20 @@
       text-align: right;
       min-width: 92px;
       padding: 6px 8px;
-      background: var(--yellow-100);
+      background: var(--subtotal-bg);
       border-radius: 8px;
-      border: 1px solid rgba(234, 179, 8, 0.45);
+      border: 1px solid var(--subtotal-border);
     }
 
     .item-subtotal-box .mini-label {
       margin-bottom: 1px;
-      color: #854d0e;
+      color: var(--subtotal-label);
     }
 
     .item-subtotal-val {
       font-weight: 800;
       font-size: 0.96rem;
-      color: var(--green-900);
+      color: var(--text);
       white-space: nowrap;
     }
 
@@ -471,10 +558,10 @@
       right: 0;
       bottom: 0;
       z-index: 25;
-      background: var(--green-900);
-      color: var(--white);
-      border-top: 3px solid var(--yellow-400);
-      box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.18);
+      background: var(--footer-bg);
+      color: #ffffff;
+      border-top: 3px solid var(--orange-500);
+      box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.25);
       display: none;
     }
 
@@ -501,13 +588,13 @@
     .total-main {
       font-size: 1.25rem;
       font-weight: 900;
-      color: var(--yellow-400);
+      color: var(--orange-400);
       line-height: 1.1;
     }
 
     .total-sub {
       font-size: 0.78rem;
-      color: rgba(255, 255, 255, 0.85);
+      color: rgba(255, 255, 255, 0.82);
     }
 
     .filter-row {
@@ -519,8 +606,8 @@
 
     .filter-pill {
       border: 1.5px solid var(--border);
-      background: var(--white);
-      color: var(--green-900);
+      background: var(--surface);
+      color: var(--text);
       padding: 6px 12px;
       border-radius: 999px;
       font-size: 0.84rem;
@@ -529,15 +616,15 @@
     }
 
     .filter-pill.active {
-      background: var(--green-600);
-      color: var(--white);
-      border-color: var(--green-600);
+      background: var(--blue-600);
+      color: #ffffff;
+      border-color: var(--blue-600);
     }
 
     .history-card {
-      background: var(--white);
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-left: 5px solid var(--green-600);
+      border-left: 5px solid var(--blue-600);
       border-radius: var(--radius);
       padding: 14px;
       margin-bottom: 12px;
@@ -545,7 +632,7 @@
     }
 
     .history-card.open {
-      border-left-color: var(--yellow-500);
+      border-left-color: var(--orange-500);
     }
 
     .history-top {
@@ -559,7 +646,7 @@
     .history-title {
       font-weight: 800;
       font-size: 1.02rem;
-      color: var(--green-900);
+      color: var(--heading);
     }
 
     .history-meta {
@@ -571,15 +658,16 @@
       gap: 3px;
     }
 
-    .history-meta a {
-      color: var(--green-700);
+    .history-meta a,
+    #shop-finished-meta a {
+      color: var(--orange-500);
       font-weight: 700;
     }
 
     .history-total {
       font-size: 1.08rem;
       font-weight: 800;
-      color: var(--green-700);
+      color: var(--heading);
     }
 
     .history-actions {
@@ -600,7 +688,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(10, 30, 18, 0.62);
+      background: rgba(15, 23, 42, 0.7);
       z-index: 40;
       display: none;
       align-items: center;
@@ -613,17 +701,19 @@
     }
 
     .modal {
-      background: var(--white);
+      background: var(--surface);
+      color: var(--text);
       border-radius: var(--radius);
       max-width: 440px;
       width: 100%;
       padding: 18px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
-      border-top: 5px solid var(--yellow-400);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--border);
+      border-top: 5px solid var(--orange-500);
     }
 
     .geo-box {
-      background: var(--green-50);
+      background: var(--surface-alt);
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 10px 12px;
@@ -633,12 +723,13 @@
 
     .geo-status {
       font-weight: 700;
-      color: var(--green-900);
+      color: var(--heading);
       margin-bottom: 4px;
     }
 
     .modal-summary {
-      background: var(--yellow-100);
+      background: var(--subtotal-bg);
+      border: 1px solid var(--subtotal-border);
       border-radius: 10px;
       padding: 10px 12px;
       margin-bottom: 14px;
@@ -646,7 +737,7 @@
       justify-content: space-between;
       align-items: center;
       font-weight: 700;
-      color: var(--green-900);
+      color: var(--text);
     }
 
     .modal-actions {
@@ -674,13 +765,16 @@
     <div class="header-inner">
       <div class="brand">
         <span class="brand-dot" aria-hidden="true"></span>
-        <span>Mercado Check</span>
+        <span>Checklist</span>
       </div>
       <nav>
         <button type="button" class="nav-btn install-btn" id="btn-install-pwa">Instalar</button>
         <button type="button" class="nav-btn active" id="nav-new">+ Novo</button>
         <button type="button" class="nav-btn" id="nav-history">
           Minhas Compras <span class="nav-badge" id="history-count">0</span>
+        </button>
+        <button type="button" class="nav-btn icon-only" id="btn-theme-toggle" aria-label="Alternar tema escuro" title="Alternar tema">
+          <span id="theme-icon" aria-hidden="true"></span>
         </button>
       </nav>
     </div>
@@ -740,7 +834,7 @@
 
         <div class="quick-add" id="quick-add-box">
           <input type="text" id="quick-add-input" placeholder="Adicionar item extra (ex.: 2x Pão)..." />
-          <button type="button" class="btn btn-yellow btn-sm" id="btn-quick-add">+ Item</button>
+          <button type="button" class="btn btn-accent btn-sm" id="btn-quick-add">+ Item</button>
         </div>
       </div>
 
@@ -773,7 +867,7 @@
         <span class="total-sub" id="footer-all-total">Lista completa: R$ 0,00</span>
       </div>
       <div id="footer-action-slot">
-        <button type="button" class="btn btn-yellow" id="btn-open-finish">Encerrar</button>
+        <button type="button" class="btn btn-accent" id="btn-open-finish">Encerrar</button>
       </div>
     </div>
   </div>
@@ -815,93 +909,47 @@
   <script>
     (() => {
       // =========================================================
-      // 1. PWA BOOTSTRAP (Ícones PNG + Manifest dinâmico + SW)
+      // 1. TEMA CLARO / ESCURO
       // =========================================================
-      function createIconDataUrl(size) {
-        const canvas = document.createElement('canvas');
-        canvas.width = size;
-        canvas.height = size;
-        const ctx = canvas.getContext('2d');
+      const THEME_KEY = 'checklist_theme';
+      const themeToggleBtn = document.getElementById('btn-theme-toggle');
+      const themeIconEl = document.getElementById('theme-icon');
+      const metaThemeColor = document.getElementById('meta-theme-color');
 
-        // Fundo verde arredondado
-        ctx.fillStyle = '#166534';
-        ctx.fillRect(0, 0, size, size);
+      const ICON_SUN = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>';
+      const ICON_MOON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
 
-        // Anel amarelo
-        ctx.strokeStyle = '#facc15';
-        ctx.lineWidth = Math.max(8, size * 0.06);
-        ctx.beginPath();
-        ctx.arc(size / 2, size / 2, size * 0.36, 0, Math.PI * 2);
-        ctx.stroke();
-
-        // Check branco central
-        ctx.strokeStyle = '#ffffff';
-        ctx.lineWidth = Math.max(10, size * 0.085);
-        ctx.lineCap = 'round';
-        ctx.lineJoin = 'round';
-        ctx.beginPath();
-        ctx.moveTo(size * 0.31, size * 0.52);
-        ctx.lineTo(size * 0.45, size * 0.65);
-        ctx.lineTo(size * 0.70, size * 0.37);
-        ctx.stroke();
-
-        return canvas.toDataURL('image/png');
+      function applyTheme(theme) {
+        const isDark = theme === 'dark';
+        document.documentElement.setAttribute('data-theme', theme);
+        themeIconEl.innerHTML = isDark ? ICON_SUN : ICON_MOON;
+        themeToggleBtn.title = isDark ? 'Mudar para tema claro' : 'Mudar para tema escuro';
+        themeToggleBtn.setAttribute('aria-label', themeToggleBtn.title);
+        metaThemeColor.setAttribute('content', isDark ? '#1e293b' : '#1d4ed8');
       }
 
-      function setupPWA() {
-        const icon192 = createIconDataUrl(192);
-        const icon512 = createIconDataUrl(512);
+      applyTheme(document.documentElement.getAttribute('data-theme') || 'light');
 
-        // Apple touch icon e favicon
-        const appleLink = document.createElement('link');
-        appleLink.rel = 'apple-touch-icon';
-        appleLink.href = icon192;
-        document.head.appendChild(appleLink);
+      themeToggleBtn.addEventListener('click', () => {
+        const current = document.documentElement.getAttribute('data-theme');
+        const next = current === 'dark' ? 'light' : 'dark';
+        localStorage.setItem(THEME_KEY, next);
+        applyTheme(next);
+      });
 
-        const favicon = document.createElement('link');
-        favicon.rel = 'icon';
-        favicon.type = 'image/png';
-        favicon.href = icon192;
-        document.head.appendChild(favicon);
-
-        // Manifest com URLs absolutas (obrigatório quando carregado via Blob)
-        const baseScope = new URL('./', window.location.href).href;
-        const manifest = {
-          name: 'Mercado Check - Lista de Compras',
-          short_name: 'Mercado Check',
-          description: 'Lista de compras offline com conferência de caixa e histórico de preços.',
-          start_url: window.location.href,
-          scope: baseScope,
-          display: 'standalone',
-          orientation: 'portrait',
-          background_color: '#f4f7f5',
-          theme_color: '#166534',
-          icons: [
-            { src: icon192, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
-            { src: icon512, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
-          ]
-        };
-
-        const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
-        const manifestLink = document.createElement('link');
-        manifestLink.rel = 'manifest';
-        manifestLink.href = URL.createObjectURL(manifestBlob);
-        document.head.appendChild(manifestLink);
-
-        // Alerta de contexto inseguro (file:// ou http:// remoto)
-        if (!window.isSecureContext) {
-          document.getElementById('insecure-banner').style.display = 'block';
-        }
-
-        // Registro do Service Worker externo (sw.js na mesma pasta)
-        if ('serviceWorker' in navigator && window.isSecureContext) {
-          navigator.serviceWorker.register('./sw.js').catch(() => {
-            // Sem sw.js na pasta: o app segue funcionando, mas o Chrome pode exigir sw.js para o prompt nativo.
-          });
-        }
+      // =========================================================
+      // 2. PWA (Service Worker + Prompt de Instalação)
+      // =========================================================
+      if (!window.isSecureContext) {
+        document.getElementById('insecure-banner').style.display = 'block';
       }
 
-      // Captura do prompt nativo de instalação (Chrome Android & Desktop)
+      if ('serviceWorker' in navigator && window.isSecureContext) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
+        });
+      }
+
       let deferredInstallPrompt = null;
       const installBtn = document.getElementById('btn-install-pwa');
 
@@ -926,12 +974,10 @@
         deferredInstallPrompt = null;
       });
 
-      setupPWA();
-
       // =========================================================
-      // 2. ESTADO E UTILITÁRIOS DO APP
+      // 3. ESTADO E UTILITÁRIOS
       // =========================================================
-      const STORAGE_KEY = 'mercado_check_purchases_v1';
+      const STORAGE_KEY = 'checklist_purchases_v1';
 
       let purchases = loadPurchases();
       let currentPurchaseId = null;
@@ -1047,7 +1093,7 @@
       }
 
       // =========================================================
-      // 3. NAVEGAÇÃO E RENDERIZAÇÃO
+      // 4. NAVEGAÇÃO E RENDERIZAÇÃO
       // =========================================================
       const views = {
         new: document.getElementById('view-new'),
@@ -1210,7 +1256,7 @@
 
         const actionSlot = document.getElementById('footer-action-slot');
         if (isFinished) {
-          actionSlot.innerHTML = '<button type="button" class="btn btn-outline btn-sm" id="btn-reopen-purchase" style="background:#fff;">Reabrir</button>';
+          actionSlot.innerHTML = '<button type="button" class="btn btn-outline btn-sm" id="btn-reopen-purchase">Reabrir</button>';
           document.getElementById('btn-reopen-purchase').addEventListener('click', () => {
             p.status = 'open';
             p.finishedAt = null;
@@ -1218,7 +1264,7 @@
             renderShopView();
           });
         } else {
-          actionSlot.innerHTML = '<button type="button" class="btn btn-yellow" id="btn-open-finish">Encerrar</button>';
+          actionSlot.innerHTML = '<button type="button" class="btn btn-accent" id="btn-open-finish">Encerrar</button>';
           document.getElementById('btn-open-finish').addEventListener('click', openFinishModal);
         }
 
@@ -1324,7 +1370,7 @@
       });
 
       // =========================================================
-      // 4. MODAL DE ENCERRAMENTO + GPS ROBUSTO PARA CHROME ANDROID
+      // 5. MODAL DE ENCERRAMENTO + GPS ROBUSTO (CHROME ANDROID)
       // =========================================================
       const modalFinish = document.getElementById('modal-finish');
       const marketInput = document.getElementById('market-name');
@@ -1369,7 +1415,6 @@
         geoCoordsEl.textContent = 'Confirme a permissão de localização se o Chrome solicitar.';
 
         try {
-          // Tentativa 1: GPS de alta precisão
           const pos = await getPositionPromise({
             enableHighAccuracy: true,
             timeout: 10000,
@@ -1377,15 +1422,13 @@
           });
           applyLocation(pos, 'GPS');
         } catch (err) {
-          // Se o usuário negou explicitamente (code 1), não insiste em fallback
           if (err.code === 1) {
             geoStatusEl.textContent = 'Permissão de localização negada.';
-            geoCoordsEl.textContent = 'No Chrome Android: toque no cadeado/ícone da barra de endereço > Permissões > Localização > Permitir.';
+            geoCoordsEl.textContent = 'No Chrome Android: toque no ícone da barra de endereço > Permissões > Localização > Permitir.';
             retryGeoBtn.style.display = 'inline-flex';
             return;
           }
 
-          // Tentativa 2 (Fallback indoor para telhado de supermercado): Wi-Fi / torre celular
           geoStatusEl.textContent = 'Sinal GPS fraco. Tentando localização por rede/Wi-Fi...';
           try {
             const posFallback = await getPositionPromise({
@@ -1394,7 +1437,7 @@
               maximumAge: 120000
             });
             applyLocation(posFallback, 'Rede/Wi-Fi');
-          } catch (err2) {
+          } catch {
             geoStatusEl.textContent = 'Não foi possível obter a localização.';
             geoCoordsEl.textContent = 'Verifique se o GPS do Android está ligado. Você pode salvar sem coordenadas.';
             retryGeoBtn.style.display = 'inline-flex';
@@ -1426,7 +1469,6 @@
         document.getElementById('modal-summary-total').textContent = formatBRL(p.totals.checkedTotal);
 
         modalFinish.classList.add('open');
-        // Dispara dentro do clique do usuário para garantir o prompt de permissão no Android
         requestGeolocation();
         setTimeout(() => marketInput.focus(), 60);
       }
@@ -1464,7 +1506,7 @@
       });
 
       // =========================================================
-      // 5. MINHAS COMPRAS (HISTÓRICO)
+      // 6. MINHAS COMPRAS (HISTÓRICO)
       // =========================================================
       function renderHistory() {
         const container = document.getElementById('history-list');
@@ -1587,7 +1629,7 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `minhas-compras-${new Date().toISOString().slice(0, 10)}.json`;
+        a.download = `checklist-compras-${new Date().toISOString().slice(0, 10)}.json`;
         a.click();
         URL.revokeObjectURL(url);
       });
