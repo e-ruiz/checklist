@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mercado-check-v1';
+const CACHE_NAME = 'checklist-v1';
 const ASSETS = [
   './',
   './index.html',
